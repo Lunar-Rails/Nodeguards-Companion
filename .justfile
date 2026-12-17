@@ -21,8 +21,8 @@ upgrade-version:
 get-field FIELD *args='':
 	op item get "Firefox Extension Signing Credentials" --fields {{FIELD}} {{args}}
 
-sign-extension:
+sign-extension: upgrade-version build-extension
 	#!/bin/bash
 	API_KEY=$(just get-field username)
 	API_SECRET=$(just get-field credential --reveal)
-	docker compose run --rm -e API_KEY="$API_KEY" -e API_SECRET="$API_SECRET" web-ext
+	docker compose run --rm --no-deps -e API_KEY="$API_KEY" -e API_SECRET="$API_SECRET" web-ext
